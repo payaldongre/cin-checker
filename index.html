@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIN and LLPIN Checker — check company and LLP numbers</title>
+  <meta name="description" content="Check CINs and LLPINs in bulk. See which numbers are correctly formed, what each one says, and what to fix. Your list and files stay in your browser.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2300bfb8'/%3E%3Cpath d='M9 16.5l5 5 9-10' fill='none' stroke='%23001c1d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link href="style.css?v=8" rel="stylesheet">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <a class="skip" href="#checker">Skip to the checker</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">CIN<span class="brand-accent">Checker</span></a>
+      <button id="starsToggle" class="star-toggle" type="button" aria-pressed="true" aria-label="Star glow" title="Turn star glow off">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.42 11.3L12.92 6.17L12 1.4L11.08 6.17L11.58 11.3ZM12.71 11.6L15.49 7.79L16.9 3.51L13.9 6.87L11.99 11.18ZM12.82 12.01L17.65 9.8L21.44 6.55L16.73 8.21L12.4 11.29ZM12.7 12.42L17.55 12.92L22.1 12L17.55 11.08L12.7 11.58ZM12.4 12.71L16.59 15.71L21.18 17.3L17.51 14.12L12.82 11.99ZM11.99 12.82L13.9 17.13L16.9 20.49L15.49 16.21L12.71 12.4ZM11.58 12.7L11.08 18L12 22.9L12.92 18L12.42 12.7ZM11.29 12.4L8.43 16.35L6.95 20.75L10.02 17.27L12.01 12.82ZM11.18 11.99L6.49 14.12L2.82 17.3L7.41 15.71L11.6 12.71ZM11.3 11.58L6.61 11.08L2.2 12L6.61 12.92L11.3 12.42ZM11.6 11.29L7.27 8.21L2.56 6.55L6.35 9.8L11.18 12.01ZM12.01 11.18L10.02 6.73L6.95 3.25L8.43 7.65L11.29 11.6Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="wrap" id="top">
+    <main>
+      <!-- Landing -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Check company and LLP numbers <span>in bulk</span></h1>
+          <p class="lede">Paste or upload a list to see which CINs and LLPINs are correctly formed, what each one says, and what to fix.</p>
+          <div class="hero-actions">
+            <a class="btn primary lg" href="#checker" id="cta">
+              Check now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+          </div>
+          <ul class="hero-points">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+              No sign-up
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+              Runs in your browser
+            </li>
+          </ul>
+        </div>
+        <div class="orb-wrap">
+          <div id="orb" aria-hidden="true"><canvas></canvas></div>
+        </div>
+      </section>
+
+      <!-- Checker -->
+      <section class="section" id="checker" aria-labelledby="checker-title">
+        <div class="section-head">
+          <p class="kicker">Step 1</p>
+          <h2 id="checker-title">Add your numbers</h2>
+          <p class="section-sub">Type, paste or upload a list. Use one CIN or LLPIN per line. Commas, semicolons and tabs also work.</p>
+        </div>
+
+        <div class="card">
+          <div class="field-head">
+            <label for="list">Your list, one number per line</label>
+            <span id="count" class="counter" aria-live="polite">No numbers yet</span>
+          </div>
+          <textarea id="list" rows="4" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="L17110MH1973PLC019786&#10;AAB-1234"></textarea>
+
+          <div class="toolbar">
+            <button id="check" class="btn primary" type="button"><span class="lbl-long">Check numbers</span><span class="lbl-short">Check</span></button>
+            <button id="paste" class="btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="8" height="4" rx="1"/><path d="M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2"/></svg>
+              Paste
+            </button>
+            <button id="example" class="btn" type="button"><span class="lbl-long">Try an example</span><span class="lbl-short">Example</span></button>
+            <button id="clear" class="btn quiet" type="button">Clear</button>
+          </div>
+          <p id="message" class="message" role="alert"></p>
+
+          <div id="drop" class="drop">
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </span>
+            <div class="drop-text">
+              <strong>Drag and drop a PDF or CSV here</strong>
+              <span>or choose a file. Up to 20 MB. PDF: up to 200 pages.</span>
+            </div>
+            <button id="choose" class="btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+              Upload PDF/CSV
+            </button>
+            <input id="file" type="file" accept=".pdf,.csv,application/pdf,text/csv" hidden>
+            <div id="dropStatus" class="drop-status" hidden>
+              <span id="pdfSpin" class="spinner" aria-hidden="true" hidden></span>
+              <p id="pdfMessage" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <p class="privacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            Your list and files are read in your browser and are never uploaded.
+          </p>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="section results" aria-labelledby="results-title">
+        <div class="section-head">
+          <p class="kicker">Step 2</p>
+          <h2 id="results-title">Results</h2>
+          <p class="section-sub">Filter by status, open a row for details, copy a number, or download the list as CSV.</p>
+        </div>
+
+        <div id="empty" class="empty">
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>
+          </span>
+          <h3>Your results will appear here</h3>
+          <p>A CIN has 21 characters and belongs to a company. An LLPIN looks like AAB-1234 and belongs to an LLP. A correct format does not mean the company or LLP exists.</p>
+        </div>
+
+        <div id="output" hidden>
+          <div id="counts" class="counts" role="group" aria-label="Filter results by status"></div>
+          <div class="results-bar">
+            <p id="shown" aria-live="polite"></p>
+            <button id="csv" class="btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+              Download CSV
+            </button>
+          </div>
+          <ol id="results" aria-label="Checked numbers"></ol>
+          <div class="more-wrap"><button id="more" class="btn" type="button" hidden>Show 100 more</button></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>A correct format does not mean the company or LLP exists.</strong> Verify on the MCA portal.</p>
+      <p>Codes compiled from unofficial sources, last checked 24 December 2026.</p>
+    </footer>
+  </div>
+
+  <noscript><p class="noscript">This checker needs JavaScript to run. Turn it on and reload the page.</p></noscript>
+  <script src="script.js?v=8"></script>
+</body>
+</html>
