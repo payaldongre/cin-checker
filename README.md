@@ -92,4 +92,4 @@ The codes and rules are listed in [`docs/reference.md`](docs/reference.md). They
 
 ## Built with AI
 
-Built with help from Claude and Freebuff.
+Built with help from Claude.
