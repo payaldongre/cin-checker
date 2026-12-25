@@ -2,7 +2,7 @@
 
 Paste or upload a list of Indian company numbers (CIN) and LLP numbers (LLPIN), and see what each one means.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:** https://cin-checker-three.vercel.app
 
 ## What you get
 
