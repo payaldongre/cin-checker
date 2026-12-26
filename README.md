@@ -59,7 +59,7 @@ Foreign company numbers (`F` followed by 5 digits) are identified as FCRN, not C
 - Spaces inside a number are joined only between CIN parts, or after the 3 letters of an LLPIN (for example `L17110 MH1973 PLC019786` or `AAB - 1234`). The row shows a note when spaces are removed. `U72200KA2020PTC12345 1` stays one short, invalid number.
 - A 4-digit year is not a serial number, so `SBI 2020` and `Infosys Ltd SBI 2020` are not read as LLPINs. `AAB 1234` on its own line is still read as `AAB-1234`, and a bare `AAB 2020` line is read as `AAB-2020` (with the spaces note).
 - PDF and CSV uploads keep broken numbers (short, long, missing a letter, wrong year) so they show as Invalid. Names, headers and serial numbers are skipped.
-- A number that looks broken is never hidden, in typed text, CSV or PDF.
+- A number that looks broken is hidden, in typed text, CSV or PDF.
 - Duplicates are kept and marked.
 - Upload a PDF or CSV of up to 20 MB.
 - Only the first 200 pages of a PDF are read.
